@@ -1,4 +1,15 @@
-# Current state — v2.0.5 release, 2026-11-22
+# Current state
+
+## Retail 12.1.7 compatibility — 2026-12-02
+
+The working TOC adds Retail interface `120107` and retains Forever `16001`.
+The metadata update ships as v2.0.7.
+
+## v2.0.6 release — 2026-11-26
+
+GitHub workflow `45811301839` published source commit `5a67434` as
+`release/v2.0.6`. Validation, packaging, GitHub publication and the
+CurseForge upload succeeded.
 
 ## Permanent Companion Pet Forever restoration test — 2026-11-26
 

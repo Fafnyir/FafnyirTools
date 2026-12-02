@@ -1,11 +1,11 @@
-## Interface: 120000, 120001, 120005, 120007, 120100, 120105, 16001
+## Interface: 120000, 120001, 120005, 120007, 120100, 120105, 120107, 16001
 ## Title: |cFF6600CCFafnyir Tools|r
 ## Author: Fafnyir
 ## Category-enUS: |cFF6600CCFafnyirs|r |cFFFFFFFFHoard|r
 ## IconTexture: Interface\AddOns\FafnyirTools\Media\Logo
 ## OptionalDeps: EllesmereUI, EllesmereUIBags, EllesmereUIMinimap, FafnyirMedia, NaowhForever, NaowhForever_QoL, NaowhForever_Combat
 ## SavedVariables: FafnyirToolsDB
-## Version: v2.0.6
+## Version: v2.0.7
 ## Notes: Standalone quality-of-life tools with optional EllesmereUI enhancements.
 
 Core\Bootstrap.lua

@@ -1,5 +1,11 @@
 # Reconciled decisions
 
+## 2026-12-02 — Retail 12.1.7 TOC update
+
+The user requested a TOC update. Add interface `120107` for the installed
+Retail 12.1.7 client, matching EllesmereUI's installed TOC. Keep existing
+interface entries, including WoW Forever `16001`.
+
 ## 2026-11-26 — Restore companion summoning on Forever
 
 At the user's direction, restore Fafnyir Tools' Permanent Companion Pet option

@@ -9,10 +9,13 @@ local feature = {
 
 ns:RegisterFeature(feature.key, feature)
 
-local VERSION = "v2.0.6"
+local VERSION = "v2.0.7"
 local PATREON_URL = "https://www.patreon.com/cw/fafnyir"
 
 local CHANGELOG = {
+    { version = "v2.0.7", lines = {
+        "Added Retail 12.1.7 interface compatibility.",
+    } },
     { version = "v2.0.6", lines = {
         "Restored Permanent Companion Pet on WoW Forever with saved per-character choices.",
         "Added the EllesmereUI Auto Summon Pet menu path to the companion toggle tooltip.",

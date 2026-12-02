@@ -1,5 +1,9 @@
 # Reconciled project changelog
 
+## v2.0.7 — Retail 12.1.7 compatibility
+
+- Added Retail 12.1.7 interface `120107` to the TOC.
+
 ## v2.0.6 — Permanent Companion Pet on WoW Forever
 
 - Restored the default-off Permanent Companion Pet controls on WoW Forever,

@@ -71,7 +71,8 @@ def check(baseline=False):
     assert '## Dependencies:' not in toc
     assert ('## OptionalDeps: EllesmereUI, EllesmereUIBags, EllesmereUIMinimap, FafnyirMedia, '
             'NaowhForever, NaowhForever_QoL, NaowhForever_Combat') in toc
-    interfaces = re.search(r'^## Interface: (.+)$', toc, re.M).group(1)
+    interfaces = {value.strip() for value in re.search(r'^## Interface: (.+)$', toc, re.M).group(1).split(',')}
+    assert '120107' in interfaces, 'Retail 12.1.7 interface missing'
     assert '120105' in interfaces, 'Retail 12.1.5 interface missing'
     assert '16001' in interfaces, 'Forever interface missing'
     assert entries.index('Core/Bootstrap.lua') < entries.index('Core/Events.lua')
