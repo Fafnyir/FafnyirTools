@@ -1,5 +1,9 @@
 # Current state
 
+## 2026-12-21 — Release planning
+
+The [priority queue](OPEN_ITEMS.md) and [next-release proposal](ROADMAP.md) use v2.0.7 (`b864c57`) as the reference. Start with upgrade checks on Retail and Forever. Offline checks passed on the baseline. No new in-game results were reported.
+
 ## Retail 12.1.7 compatibility — 2026-12-02
 
 The working TOC adds Retail interface `120107` and retains Forever `16001`.

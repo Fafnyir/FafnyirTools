@@ -102,6 +102,8 @@ character names, account details and raw SavedVariables.
 
 ## Development
 
+See the [prioritized backlog](docs/OPEN_ITEMS.md) and [next-release roadmap](docs/ROADMAP.md).
+
 The canonical addon source is [`src/FafnyirTools`](src/FafnyirTools). Historical
 ZIPs and archived conversations are reference material and are not build input.
 

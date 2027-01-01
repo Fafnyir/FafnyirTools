@@ -5,7 +5,30 @@ scope. Confirmed releases, superseded test attempts, retired features and
 historical implementation notes belong in `CURRENT_STATE.md`, `DECISIONS.md`
 or `CHANGELOG.md`, not here.
 
-## v2.0.0 standalone-capability test
+## Priority queue against v2.0.7 · 2026-12-21
+
+Work from the top down. These are verification gaps unless a defect is
+explicitly reported. Record results by ID in CURRENT_STATE.md. See the
+[roadmap](ROADMAP.md) for the proposed release decision and
+[manual checklist](TESTING.md) for setup.
+
+| Priority | ID | Work and completion criteria |
+| --- | --- | --- |
+| P0 | 01 | Upgrade on Retail and Forever. Open every available page standalone and with EllesmereUI. Reload and relog with custom settings, legacy data, pet choices and layouts intact. |
+| P0 | 02 | On Forever exercise both pet modes alongside inventory updates. Switch Bags, Alt Item Counts, XP and FPS owners independently and together. Verify one active owner per overlapping display and restoration of dormant settings. |
+| P0 | 03 | Exercise combat entry and exit with self-cast, mouseover bars, Naowh fishing and BigWigs with absorb frames. Check for blocked actions, taint and Lua errors, then disable and verify restoration. |
+| P1 | 04 | Compare Forever XP layers and forecast against turn-ins at 1–3 Sleeping Bag stacks and with another bonus. Check level boundaries and Retail parity for shared behavior. |
+| P1 | 05 | Check window styles, resizing, resting, minimap collection, Naowh borders, tooltips, FPS, damage font, artwork and diagnostics using the cases below. |
+| P1 | 06 | Track Yilang's review separately from native zhCN/zhTW layout checks. Include Refresh, standalone, resting, Naowh and pet warnings. |
+| P2 | 07 | Retain extended scale, pooled-frame, delayed-load and repeated Refresh checks. Revisit historical CurseForge moderation and independent Wago status separately from candidate testing. |
+
+P0 is the first test pass. P1 follows, prioritizing changed surfaces. P2 is
+optional unless affected by a change. Escalate any reproducible data loss,
+blocked action or load failure immediately.
+
+## Detailed cases by feature
+
+### Standalone and optional integrations
 
 - On WoW Forever, enable Fafnyir's restored Permanent Companion Pet option with
   EllesmereUI's equivalent option disabled. Test random favorite and specific
@@ -32,8 +55,7 @@ or `CHANGELOG.md`, not here.
 
 - Retail standalone XP presentation is confirmed by the user in build
   `f18ff22`: corrected colors and end bounds, explicit rested XP, Quest/rested
-  ordering and the flicker correction all pass in game. Forever testing is not
-  available before launch. At launch, repeat the XP matrix there—both gradient
+  ordering and the flicker correction all pass in game. Repeat the XP matrix on Forever—both gradient
   orientations, rested present/absent, Quest overlap, level boundaries,
   maximum/XP-disabled states, tracked-bar competition, Edit Mode, persistence,
   reset and live color changes—and confirm the Camelot track mask matches its
@@ -103,11 +125,8 @@ or `CHANGELOG.md`, not here.
   Offset application is confirmed in game; the three-column +/-25 sliders,
   visible Reset button, moving thumbs, live numeric feedback and double-click
   reset await confirmation.
-- Release automation now derives the GitHub title and CurseForge display name
-  from the packaged artifact, preserving the v2 standalone identity without
-  changing historical v1 filenames.
 
-## v1.1.20 Leveling Forecast refresh test
+### Leveling Forecast refresh
 
 - The user reported that build `2184a77` passes in-game testing on 2026-10-31.
   Exact client and scenario coverage were not supplied, so a Retail/Forever
@@ -116,7 +135,7 @@ or `CHANGELOG.md`, not here.
 - Have Yilang review the new `zhCN` and `zhTW` Refresh wording and verify button
   width on native Chinese clients.
 
-## v1.1.19 client-specific verification
+### Upgrade and distribution follow-up
 
 The user reported that test build `8247f07` ran without errors and authorized
 the v1.1.19 release. The exact client coverage was not supplied, so these are
@@ -199,16 +218,16 @@ coverage, not evidence of a known defect.
 
 ## Explicitly deferred product work
 
-### Cross-character inventory search — v2.0.0
+### Cross-character inventory search
 
-The broader inventory project remains deferred to v2.0.0. Start with reliable
+No release is assigned. If approved, start with reliable
 cached character bags and personal banks, asynchronous item metadata, sorting
 and cache-age reporting. Mail, auction, Warband and guild scanners require
 separate API validation and are not implied by the initial search scope.
 
 Retail now delegates offline inventory to EllesmereUI Bags. Re-evaluate the
 need for a separate Fafnyir search interface against EllesmereUI's current
-capabilities before starting v2.0.0.
+capabilities before committing to implementation.
 
 ### Focus aura styling
 
