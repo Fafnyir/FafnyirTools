@@ -1,5 +1,9 @@
 # Reconciled project changelog
 
+## v2.0.8 — Naowh Forever reminder compatibility
+
+- Fixed a WoW Forever issue where another Naowh gear reminder could inherit the fishing action or border after Ctrl-click dismissal or a layout preview.
+
 ## v2.0.7 — Retail 12.1.7 compatibility
 
 - Added Retail 12.1.7 interface `120107` to the TOC.

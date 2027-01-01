@@ -9,10 +9,13 @@ local feature = {
 
 ns:RegisterFeature(feature.key, feature)
 
-local VERSION = "v2.0.7"
+local VERSION = "v2.0.8"
 local PATREON_URL = "https://www.patreon.com/cw/fafnyir"
 
 local CHANGELOG = {
+    { version = "v2.0.8", lines = {
+        "Fixed fishing clicks and borders carrying over to other Naowh reminders after dismissal or layout previews.",
+    } },
     { version = "v2.0.7", lines = {
         "Added Retail 12.1.7 interface compatibility.",
     } },

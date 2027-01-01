@@ -1,4 +1,10 @@
-# Next release proposal · 2026-12-21
+# Maintenance release roadmap
+
+## 2027-01-01 — v2.0.8 maintenance build
+
+v2.0.8 is approved for local packaging. The Naowh reminder reuse regression
+is the selected fix. The original proposal below records the selection
+criteria. P0 client testing and publication remain outstanding.
 
 Start from v2.0.7 (`b864c57`). Aim for a compatibility and reliability
 patch. Use v2.0.8 as a planning label only. Keep v2.0.7 until a version

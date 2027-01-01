@@ -1,5 +1,11 @@
 # Reconciled decisions
 
+## 2027-01-01 — v2.0.8 maintenance build
+
+The user requested a maintenance release based on installed addon comparison
+and explicitly approved v2.0.8. Limit changes to the reproduced Naowh reminder
+reuse issue, regression tests and release records. Retain both interface lists.
+
 ## 2026-12-21 — Release planning
 
 The user requested updated v2.0.7 instructions, a prioritized backlog and a next-release roadmap. The maintenance scope and v2.0.8 label are proposals. No version change, feature implementation or publication was requested.

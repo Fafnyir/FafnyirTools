@@ -1,5 +1,11 @@
 # Feature requirements and actual baseline
 
+## 2027-01-01 — v2.0.8 maintenance build
+
+On Forever with EllesmereUI and Naowh, refresh fishing controls after native
+or forwarded dismissal and entering or leaving unlock mode. A reused non-fishing
+icon must lose its fishing overlay and border. Defer protected changes in combat.
+
 ## v2.0.0 standalone test availability
 
 | Feature | Standalone | With EllesmereUI |

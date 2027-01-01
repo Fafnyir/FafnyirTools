@@ -1,5 +1,19 @@
 # Current state
 
+## 2027-01-01 — v2.0.8 maintenance build
+
+The installed Retail 12.1.7.71586 and Forever 1.60.1.71619 addon trees
+both had EllesmereUI 10.2.9 and byte-identical copies of Fafnyir Tools
+v2.0.7 matching b864c57. Naowh Forever 3.6.0 was present only on Forever.
+Installed files establish availability, not which modules were enabled.
+EllesmereUI also declares 120200. Neither installed client requires it.
+The border API and Naowh inventory, XP and FPS setting keys still match.
+
+NaowhForever_QoL/Loot/GearReminders.lua repopulates icons synchronously
+on dismissal and during layout previews. The Lua mock reproduced a stale
+fishing overlay on the old source. The fix and full offline suite passed.
+No live testing, installation or publication. P0 items 01–03 remain open.
+
 ## 2026-12-21 — Release planning
 
 The [priority queue](OPEN_ITEMS.md) and [next-release proposal](ROADMAP.md) use v2.0.7 (`b864c57`) as the reference. Start with upgrade checks on Retail and Forever. Offline checks passed on the baseline. No new in-game results were reported.

@@ -1,11 +1,19 @@
 # Open items — current only
 
+## 2027-01-01 — v2.0.8 maintenance build
+
+Queue 03 needs live confirmation on Naowh Forever 3.6.0 with EllesmereUI
+10.2.9. With a second reminder pending, Ctrl-click the fishing pole with
+clickable mode on and off. Check that the replacement accepts its native
+click and tooltip without fishing or a stray border. Repeat entering and
+leaving unlock mode and after combat. Confirm casting returns on the pole.
+
 This file lists actionable follow-up work and intentionally deferred product
 scope. Confirmed releases, superseded test attempts, retired features and
 historical implementation notes belong in `CURRENT_STATE.md`, `DECISIONS.md`
 or `CHANGELOG.md`, not here.
 
-## Priority queue against v2.0.7 · 2026-12-21
+## Priority queue from v2.0.7 · 2026-12-21
 
 Work from the top down. These are verification gaps unless a defect is
 explicitly reported. Record results by ID in CURRENT_STATE.md. See the

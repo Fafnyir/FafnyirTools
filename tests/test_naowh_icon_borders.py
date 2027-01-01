@@ -8,7 +8,7 @@ lua.execute(r'''
 ns={}; SlashCmdList={}; timers={}; rows={}; borders={}; hooks={}; ctrlDown=false
 function GetBuildInfo() return '', '', '', 16001 end
 C_AddOns={IsAddOnLoaded=function(name) return name=='EllesmereUI' or name=='NaowhForever' or name=='NaowhForever_Combat' end}
-function InCombatLockdown() return false end
+function InCombatLockdown() return combat == true end
 function IsControlKeyDown() return ctrlDown end
 function hooksecurefunc(store,key,fn) hooks[#hooks+1]={store=store,key=key,fn=fn} end
 C_Timer={After=function(_,fn) timers[#timers+1]=fn end}
@@ -24,7 +24,10 @@ local function Frame(parent)
   function f:SetAllPoints() self.allPoints=true end
   function f:SetFrameLevel(v) self.level=v end
   function f:GetFrameLevel() return self.level end
-  function f:HookScript(k,fn) self.scripts[k]=fn end
+  function f:HookScript(k,fn)
+    local original=self.scripts[k]
+    self.scripts[k]=function(...) if original then original(...) end; fn(...) end
+  end
   function f:RegisterEvent(event) self.events=self.events or {};self.events[event]=true end
   function f:SetScript(k,fn) self.scripts[k]=fn end
   function f:GetScript(k) return self.scripts[k] end
@@ -55,7 +58,10 @@ NaowhForeverTrinkets=Frame(); trinket=Icon(NaowhForeverTrinkets)
 NaowhForeverBlessingBar=Frame(); blessing=Icon(NaowhForeverBlessingBar)
 NaowhForeverGearReminders=Frame()
 fishingReminder=Frame(NaowhForeverGearReminders); fishingReminder.texture={}; fishingReminder.slot=16
-fishingReminder:SetScript('OnMouseUp',function() dismissed=(dismissed or 0)+1 end)
+fishingReminder:SetScript('OnMouseUp',function(self)
+  dismissed=(dismissed or 0)+1
+  if reuseSlot then self.slot=reuseSlot end
+end)
 otherReminder=Frame(NaowhForeverGearReminders); otherReminder.texture={}; otherReminder.slot=13
 bag=Icon(UIParent,'tex'); bag.cooldown={}; bag.count={}
 function bag:GetAttribute(key) if key=='item1' then return 'item:211527' end end
@@ -110,6 +116,38 @@ assert(click.registeredClicks[1]=='AnyDown' and click.registeredClicks[2]=='AnyU
 ctrlDown=true;click.scripts.PostClick(click,'LeftButton',true);assert(dismissed==nil)
 click.scripts.PostClick(click,'LeftButton',false);ctrlDown=false
 assert(dismissed==1)
+local function flush()
+  while #timers>0 do table.remove(timers,1)() end
+end
+flush()
+-- Naowh 3.6.0 repopulates the same icon synchronously on dismissal.
+reuseSlot=13
+ctrlDown=true; click.scripts.PostClick(click,'LeftButton',false); ctrlDown=false
+flush()
+assert(fishingReminder.slot==13 and not click.shown and not fishingReminder.children[1].shown,
+       "reused trinket reminder retained fishing controls")
+NaowhForever.ShowUnlockMode=function() end
+NaowhForever.HideUnlockMode=function() end
+f:Refresh(); f:Refresh()
+assert(#hooks==6)
+fishingReminder.slot=16
+hooks[6].fn(); flush()
+assert(click.shown and fishingReminder.children[1].shown)
+combat=true
+fishingReminder.slot=nil
+hooks[5].fn(); flush()
+assert(click.shown)
+combat=false
+f:HandleEvent('PLAYER_REGEN_ENABLED'); flush()
+assert(not click.shown and not fishingReminder.children[1].shown)
+fishingReminder.slot=16
+hooks[6].fn(); flush()
+assert(click.shown and #borders==10)
+rows[3].setValue(false)
+ctrlDown=true; fishingReminder.scripts.OnMouseUp(fishingReminder,'LeftButton'); ctrlDown=false
+flush()
+assert(dismissed==3 and not fishingReminder.children[1].shown and not click.shown)
+fishingReminder.slot=16; f:Refresh()
 rows[2].setValue('blizz')
 for _,border in ipairs(borders) do
   if border.applied then

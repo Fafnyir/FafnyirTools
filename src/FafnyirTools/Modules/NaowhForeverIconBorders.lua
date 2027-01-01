@@ -141,10 +141,19 @@ local function ScanSleepingBag()
     end
 end
 
+local unlockHooks = {}
+local reminderHooks = setmetatable({}, { __mode = "k" })
+local QueueRefresh
+
 local function ScanFishingPoleReminder()
     for _, child in ipairs(Children(_G.NaowhForeverGearReminders)) do
         if child.slot == 16 and child.texture then
             ApplyBorder(child)
+            -- Naowh can reuse this same icon for a different item on dismissal.
+            if Enabled() and child.HookScript and not reminderHooks[child] then
+                child:HookScript("OnMouseUp", QueueRefresh)
+                reminderHooks[child] = true
+            end
             local click = child._fafnyirFishingClick
             local fishingSpell = BestFishingSpell()
             local shouldClick = ClickableFishingPole() and fishingSpell ~= nil
@@ -163,7 +172,10 @@ local function ScanFishingPoleReminder()
                 click:SetScript("PostClick", function(_, button, down)
                     if not down and IsControlKeyDown and IsControlKeyDown() then
                         local script = child:GetScript("OnMouseUp")
-                        if script then script(child, button) end
+                        if script then
+                            script(child, button)
+                            QueueRefresh()
+                        end
                     end
                 end)
                 child._fafnyirFishingClick = click
@@ -206,7 +218,7 @@ local function Apply()
     ScanFishingPoleReminder()
 end
 
-local function QueueRefresh()
+QueueRefresh = function()
     if refreshQueued then return end
     refreshQueued = true
     if not C_Timer or not C_Timer.After then
@@ -229,6 +241,12 @@ end
 local function InstallHooks()
     local owner = _G.NaowhForever
     if not owner then return end
+    for _, method in ipairs({ "ShowUnlockMode", "HideUnlockMode" }) do
+        if not unlockHooks[method] and type(owner[method]) == "function" then
+            hooksecurefunc(owner, method, QueueRefresh)
+            unlockHooks[method] = true
+        end
+    end
     HookSettings(owner.QoLSettings)
     HookSettings(owner.Blessings and owner.Blessings.Settings)
     HookSettings(owner.AuraBuffs and owner.AuraBuffs.Settings)
